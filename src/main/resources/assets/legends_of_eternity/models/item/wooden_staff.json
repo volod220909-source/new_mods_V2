@@ -1,6 +1,20 @@
 {
- "parent": "minecraft:item/handheld",
- "textures": {
-  "layer0": "legends_of_eternity:item/wooden_staff"
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "  M",
+  " S ",
+  "S  "
+ ],
+ "key": {
+  "M": {
+   "tag": "minecraft:planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "legends_of_eternity:wooden_staff"
  }
 }

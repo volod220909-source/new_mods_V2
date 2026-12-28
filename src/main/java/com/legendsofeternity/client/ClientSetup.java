@@ -1,6 +1,8 @@
 package com.legendsofeternity.client;
 
 import com.legendsofeternity.LegendsOfEternity;
+import com.legendsofeternity.entity.DeadSniperEntity;
+import com.legendsofeternity.entity.LoeEntities;
 import com.legendsofeternity.item.LoeItems;
 import com.legendsofeternity.network.ClientData;
 import com.legendsofeternity.network.LoeNetwork;
@@ -10,10 +12,13 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.client.renderer.entity.SkeletonRenderer;
+import net.minecraft.client.renderer.entity.ZombieRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -30,6 +35,12 @@ public class ClientSetup {
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
         event.register(MENU); event.register(FIRST); event.register(SECOND);
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(LoeEntities.DEAD_SNIPER.get(), SkeletonRenderer::new);
+        event.registerEntityRenderer(LoeEntities.WINTER_GHOUL.get(), ZombieRenderer::new);
     }
 
     @SubscribeEvent

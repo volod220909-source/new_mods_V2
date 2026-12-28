@@ -33,6 +33,8 @@ public class SkillTree {
     private static final UUID ARMOR = UUID.fromString("7c1f1b0a-1111-4a10-9c01-000000000001");
     private static final UUID HEALTH = UUID.fromString("7c1f1b0a-1111-4a10-9c01-000000000002");
     private static final UUID DAMAGE = UUID.fromString("7c1f1b0a-1111-4a10-9c01-000000000003");
+    private static final UUID PRESTIGE_DAMAGE = UUID.fromString("7c1f1b0a-1111-4a10-9c01-000000000004");
+    private static final UUID PRESTIGE_SPEED = UUID.fromString("7c1f1b0a-1111-4a10-9c01-000000000005");
 
     public static void choose(ServerPlayer p, String cls) {
         PlayerData d = PlayerData.get(p);
@@ -74,6 +76,8 @@ public class SkillTree {
         modifier(p, Attributes.ARMOR, ARMOR, warrior ? 4 : 0);
         modifier(p, Attributes.MAX_HEALTH, HEALTH, d.rank("hp") * 2);
         modifier(p, Attributes.ATTACK_DAMAGE, DAMAGE, d.rank("dmg") * 0.5);
+        modifierPercent(p, Attributes.ATTACK_DAMAGE, PRESTIGE_DAMAGE, d.num("Prestige") * 0.05D);
+        modifierPercent(p, Attributes.MOVEMENT_SPEED, PRESTIGE_SPEED, d.num("Prestige") * 0.02D);
         if (r == 0) return;
         long now = p.level().getGameTime();
         // absorption refills once per 30 seconds, not every tick
@@ -83,6 +87,16 @@ public class SkillTree {
         }
         if (d.cls().equals("mage")) effect(p, MobEffects.FIRE_RESISTANCE, 60, 0);
         if (d.cls().equals("archer")) effect(p, MobEffects.MOVEMENT_SPEED, 60, r >= 4 ? 1 : 0);
+    }
+
+    private static void modifierPercent(ServerPlayer p, Attribute attr, UUID id, double value) {
+        AttributeInstance a = p.getAttribute(attr);
+        if (a == null) return;
+        AttributeModifier old = a.getModifier(id);
+        if (old != null && old.getAmount() == value) return;
+        a.removeModifier(id);
+        if (value != 0.0D)
+            a.addTransientModifier(new AttributeModifier(id, "loe_prestige", value, AttributeModifier.Operation.MULTIPLY_TOTAL));
     }
 
     public static void melee(ServerPlayer p, LivingHurtEvent e) {

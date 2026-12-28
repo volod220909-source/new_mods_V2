@@ -38,7 +38,8 @@ public class LoeScreen extends Screen {
         node("dmg", "dmg", cx + 10, 176, true);
         if (ClientData.num("Level") >= 50)
             addRenderableWidget(Button.builder(Component.translatable("screen.loe.prestige"),
-                b -> LoeNetwork.toServer("prestige:now")).bounds(cx - 75, 204, 150, 20).build());
+                b -> LoeNetwork.toServer("prestige:now")).bounds(cx - 75, 204, 150, 20)
+                .tooltip(Tooltip.create(Component.translatable("screen.loe.prestige.desc"))).build());
     }
 
     private void node(String id, String key, int x, int y, boolean open) {

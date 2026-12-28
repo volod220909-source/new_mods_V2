@@ -45,7 +45,8 @@ public class PlayerData {
 
     public void addClassXp(int amount) {
         if (cls().equals("none")) return;
-        int xp = num("Xp") + Math.max(1, amount + amount * num("Prestige") * 20 / 100);
+        int xpBonus = (int) Math.round(Math.max(1, amount) * (1.0D + num("Prestige") * 0.10D));
+        int xp = num("Xp") + xpBonus;
         int level = num("Level");
         while (level < 50 && xp >= xpNeeded(level)) {
             xp -= xpNeeded(level);
@@ -59,8 +60,9 @@ public class PlayerData {
     }
 
     public void prestige() {
-        if (num("Level") < 50) return;
+        if (num("Level") < 50 || cls().equals("none")) return;
         tag.putInt("Prestige", num("Prestige") + 1);
+        tag.putString("Class", "none");
         tag.putInt("Level", 1);
         tag.putInt("Xp", 0);
         tag.putInt("SkillPoints", 0);
