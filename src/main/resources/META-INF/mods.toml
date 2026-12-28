@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="legends_of_eternity"
+version="1.0.0"
+displayName="Legends of Eternity"
+description='''Class-based fantasy RPG progression for Minecraft 1.20.1.'''
+[[dependencies.legends_of_eternity]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.legends_of_eternity]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
