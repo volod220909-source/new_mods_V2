@@ -176,7 +176,7 @@ public class LoeItems {
         }
         @Override public String getName() { return LegendsOfEternity.MODID + ":" + name; }
         @Override public float getToughness() { return customToughness; }
-        @Override public double getKnockbackResistance() { return customKnockback; }
+        @Override public float getKnockbackResistance() { return (float) customKnockback; }
     }
 
     public static class Bow extends BowItem {
