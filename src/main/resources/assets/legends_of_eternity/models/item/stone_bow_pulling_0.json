@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/bow",
+ "textures": {
+  "layer0": "legends_of_eternity:item/stone_bow_pulling_0"
+ }
+}

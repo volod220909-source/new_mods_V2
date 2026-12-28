@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "legends_of_eternity:item/netherite_staff"
+ }
+}
