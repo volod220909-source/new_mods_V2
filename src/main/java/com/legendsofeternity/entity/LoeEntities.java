@@ -19,7 +19,7 @@ public final class LoeEntities {
             .sized(0.6F, 1.99F).clientTrackingRange(8).build("dead_sniper"));
 
     public static final RegistryObject<EntityType<Zombie>> WINTER_GHOUL = ENTITY_TYPES.register("winter_ghoul",
-        () -> EntityType.Builder.of(Zombie::new, MobCategory.MONSTER)
+        () -> EntityType.Builder.<Zombie>of(Zombie::new, MobCategory.MONSTER)
             .sized(0.6F, 1.95F).clientTrackingRange(8).build("winter_ghoul"));
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
